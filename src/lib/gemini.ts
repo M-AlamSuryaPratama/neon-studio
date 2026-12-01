@@ -2,6 +2,7 @@ export interface GeneratedPackage {
   scriptText: string;
   visualPrompts: string[];
   source: string;
+  usedFallback: boolean;
 }
 
 const CANDIDATE_MODELS = [
@@ -33,6 +34,7 @@ function buildFallbackPackage(
     scriptText,
     visualPrompts,
     source: `fallback lokal (${reason})`,
+    usedFallback: true,
   };
 }
 
@@ -60,7 +62,7 @@ export async function generateScriptAndVisuals(params: {
 
   for (const model of CANDIDATE_MODELS) {
     try {
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+      const endpoint = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){encodeURIComponent(
         model
       )}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
@@ -119,6 +121,7 @@ export async function generateScriptAndVisuals(params: {
             .filter(Boolean)
             .slice(0, 3),
           source: model,
+          usedFallback: false,
         };
       }
 
