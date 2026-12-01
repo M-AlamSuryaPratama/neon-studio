@@ -62,7 +62,7 @@ export async function generateScriptAndVisuals(params: {
 
   for (const model of CANDIDATE_MODELS) {
     try {
-      const endpoint = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){encodeURIComponent(
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
         model
       )}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
