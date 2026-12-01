@@ -36,7 +36,7 @@ function buildFallbackPackage(
   };
 }
 
-export async function generateContentPackage(params: {
+export async function generateScriptAndVisuals(params: {
   channel: string;
   niche: string;
   topic: string;
@@ -60,7 +60,7 @@ export async function generateContentPackage(params: {
 
   for (const model of CANDIDATE_MODELS) {
     try {
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+      const endpoint = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){encodeURIComponent(
         model
       )}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
@@ -135,3 +135,5 @@ export async function generateContentPackage(params: {
     errors.slice(-2).join(" | ") || "semua model gagal"
   );
 }
+
+export const generateContentPackage = generateScriptAndVisuals;
