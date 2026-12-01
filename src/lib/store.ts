@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { StudioDatabase } from "@/types/studio";
+import { ActivityLog, StudioDatabase } from "@/types/studio";
 
 const IS_VERCEL = Boolean(process.env.VERCEL);
 const BASE_DIR = IS_VERCEL
@@ -17,7 +17,8 @@ function createInitialData(): StudioDatabase {
         id: "manager",
         name: "AI Manager",
         department: "ORCHESTRATOR",
-        description: "Mengatur alur kerja, membagi tugas ke tiap agent, dan menjaga antrean produksi.",
+        description:
+          "Mengatur alur kerja, membagi tugas ke tiap agent, dan menjaga antrean produksi.",
         engine: process.env.GEMINI_MODEL || "gemini-2.5-flash",
         status: "READY",
         lastRunAt: now,
@@ -26,7 +27,8 @@ function createInitialData(): StudioDatabase {
         id: "script",
         name: "Script Agent",
         department: "COPY & STORY",
-        description: "Menyusun hook pembuka, narasi utama, dan CTA singkat untuk TikTok & YouTube Shorts.",
+        description:
+          "Menyusun hook pembuka, narasi utama, dan CTA singkat untuk TikTok & YouTube Shorts.",
         engine: process.env.GEMINI_MODEL || "gemini-2.5-flash",
         status: "STANDBY",
         lastRunAt: null,
@@ -35,7 +37,8 @@ function createInitialData(): StudioDatabase {
         id: "visual",
         name: "Visual Agent",
         department: "SCENE & ART",
-        description: "Memecah naskah menjadi prompt adegan visual bergaya gelap/sinematik.",
+        description:
+          "Memecah naskah menjadi prompt adegan visual bergaya gelap/sinematik.",
         engine: process.env.GEMINI_MODEL || "gemini-2.5-flash",
         status: "STANDBY",
         lastRunAt: null,
@@ -53,7 +56,8 @@ function createInitialData(): StudioDatabase {
         id: "quality",
         name: "Quality Agent",
         department: "QA GATE",
-        description: "Memeriksa panjang naskah, kelengkapan prompt visual, dan audio sebelum rilis.",
+        description:
+          "Memeriksa panjang naskah, kelengkapan prompt visual, dan audio sebelum rilis.",
         engine: "Rule + LLM Critic",
         status: "STANDBY",
         lastRunAt: null,
@@ -62,7 +66,8 @@ function createInitialData(): StudioDatabase {
         id: "analytics",
         name: "Analytics Agent",
         department: "TELEMETRY",
-        description: "Merekap histori produksi, skor kualitas, dan kesiapan aset per channel.",
+        description:
+          "Merekap histori produksi, skor kualitas, dan kesiapan aset per channel.",
         engine: "N3ON Metrics Engine",
         status: "READY",
         lastRunAt: now,
@@ -100,7 +105,11 @@ export function ensureStorage(): void {
     fs.mkdirSync(BASE_DIR, { recursive: true });
   }
   if (!fs.existsSync(DB_FILE)) {
-    fs.writeFileSync(DB_FILE, JSON.stringify(createInitialData(), null, 2), "utf8");
+    fs.writeFileSync(
+      DB_FILE,
+      JSON.stringify(createInitialData(), null, 2),
+      "utf8"
+    );
   }
 }
 
