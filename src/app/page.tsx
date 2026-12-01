@@ -4,18 +4,22 @@ import React, { useEffect, useState } from "react";
 import { ProductionJob, StudioDatabase } from "@/types/studio";
 
 export default function StudioCommandCenterPage() {
-  const [db, setDb] = useState<StudioDatabase null |>(null);
+  const [db, setDb] = useState<StudioDatabase | null>(null);
   const [channel, setChannel] = useState("ANIMISTERI");
   const [niche, setNiche] = useState("Horor & Dark Cinematic");
   const [topic, setTopic] = useState("Suara ketukan pintu jam 02:30 di tepi hutan");
   const [running, setRunning] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [selectedJob, setSelectedJob] = useState<ProductionJob null |>(null);
+  const [selectedJob, setSelectedJob] = useState<ProductionJob | null>(null);
 
   async function loadState() {
     try {
       const res = await fetch("/api/state", { cache: "no-store" });
-      const json = (await res.json()) as { ok: boolean; data?: StudioDatabase; error?: string };
+      const json = (await res.json()) as {
+        ok: boolean;
+        data?: StudioDatabase;
+        error?: string;
+      };
       if (!json.ok || !json.data) {
         setErrorMsg(json.error || "Gagal memuat data studio.");
         return;
@@ -77,7 +81,7 @@ export default function StudioCommandCenterPage() {
         <div className="mx-auto flex max-w-7xl flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div>
             <div className="flex items-center gap-3">
-              <span className="rounded bg-red-600/20 px-2.5 py-0.5 text-xs font-semibold tracking-wider text-red-400 border border-red-600/40">
+              <span className="rounded border border-red-600/40 bg-red-600/20 px-2.5 py-0.5 text-xs font-semibold tracking-wider text-red-400">
                 N3ON // AGENT OPS
               </span>
               <h1 className="text-xl font-bold tracking-tight text-white">
@@ -96,11 +100,15 @@ export default function StudioCommandCenterPage() {
             </div>
             <div className="rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2">
               <div className="text-[11px] uppercase text-zinc-500">Avg QA</div>
-              <div className="text-base font-bold text-red-400">{db?.stats.avgQualityScore ?? 0}</div>
+              <div className="text-base font-bold text-red-400">
+                {db?.stats.avgQualityScore ?? 0}
+              </div>
             </div>
             <div className="rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2">
               <div className="text-[11px] uppercase text-zinc-500">Audio Aset</div>
-              <div className="text-base font-bold text-zinc-200">{db?.stats.totalAudioAssets ?? 0}</div>
+              <div className="text-base font-bold text-zinc-200">
+                {db?.stats.totalAudioAssets ?? 0}
+              </div>
             </div>
           </div>
         </div>
@@ -169,20 +177,20 @@ export default function StudioCommandCenterPage() {
             {(db?.agents ?? []).map((agent) => (
               <div
                 key={agent.id}
-                className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-4 flex flex-col justify-between gap-3"
+                className="flex flex-col justify-between gap-3 rounded-xl border border-zinc-800 bg-zinc-900/50 p-4"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-mono uppercase text-red-400">
+                    <span className="font-mono text-[11px] uppercase text-red-400">
                       {agent.department}
                     </span>
                     <span
                       className={`rounded px-2 py-0.5 text-[11px] font-semibold ${
                         agent.status === "RUNNING"
-                          ? "bg-amber-500/20 text-amber-300 border border-amber-500/40"
+                          ? "border border-amber-500/40 bg-amber-500/20 text-amber-300"
                           : agent.status === "ERROR"
-                          ? "bg-red-500/20 text-red-300 border border-red-500/40"
-                          : "bg-zinc-800 text-zinc-300 border border-zinc-700"
+                          ? "border border-red-500/40 bg-red-500/20 text-red-300"
+                          : "border border-zinc-700 bg-zinc-800 text-zinc-300"
                       }`}
                     >
                       {agent.status}
@@ -192,8 +200,10 @@ export default function StudioCommandCenterPage() {
                   <p className="mt-1 text-xs leading-relaxed text-zinc-400">{agent.description}</p>
                 </div>
 
-                <div className="border-t border-zinc-800/80 pt-2.5 text-xs text-zinc-400 flex items-center justify-between">
-                  <span>Engine: <strong className="text-zinc-200">{agent.engine}</strong></span>
+                <div className="flex items-center justify-between border-t border-zinc-800/80 pt-2.5 text-xs text-zinc-400">
+                  <span>
+                    Engine: <strong className="text-zinc-200">{agent.engine}</strong>
+                  </span>
                 </div>
               </div>
             ))}
@@ -201,7 +211,7 @@ export default function StudioCommandCenterPage() {
         </section>
 
         <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-7 space-y-4 rounded-xl border border-zinc-800 bg-zinc-900/50 p-5">
+          <div className="space-y-4 rounded-xl border border-zinc-800 bg-zinc-900/50 p-5 lg:col-span-7">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-semibold uppercase tracking-wider text-zinc-300">
                 Hasil Produksi Terbaru
@@ -250,12 +260,14 @@ export default function StudioCommandCenterPage() {
                 </div>
 
                 <div>
-                  <div className="mb-1 text-xs font-semibold text-zinc-400">Prompt Visual per Scene</div>
+                  <div className="mb-1 text-xs font-semibold text-zinc-400">
+                    Prompt Visual per Scene
+                  </div>
                   <ul className="space-y-1.5">
                     {activeJob.visualPrompts.map((vp, idx) => (
                       <li
                         key={idx}
-                        className="rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs font-mono text-zinc-300"
+                        className="rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 font-mono text-xs text-zinc-300"
                       >
                         Scene {idx + 1}: {vp}
                       </li>
@@ -284,7 +296,7 @@ export default function StudioCommandCenterPage() {
             )}
           </div>
 
-          <div className="lg:col-span-5 rounded-xl border border-zinc-800 bg-zinc-900/50 p-5">
+          <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-5 lg:col-span-5">
             <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-zinc-300">
               Log Aktivitas Sistem
             </h2>
